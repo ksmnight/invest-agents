@@ -54,13 +54,17 @@ FS_DIV = {"CFS": "연결", "OFS": "별도"}
 def api_key() -> str:
     key = os.environ.get("DART_API_KEY", "").strip()
     if not key:
-        # ~/.dart_env 폴백 (DART_API_KEY=xxxx 형식)
-        envfile = Path.home() / ".dart_env"
-        if envfile.exists():
+        # 폴백 순서: 스킬 폴더의 .dart_env (저장소 내) → ~/.dart_env
+        for envfile in (Path(__file__).resolve().parent.parent / ".dart_env",
+                        Path.home() / ".dart_env"):
+            if not envfile.exists():
+                continue
             for line in envfile.read_text().splitlines():
                 if line.strip().startswith("DART_API_KEY"):
                     key = line.split("=", 1)[1].strip().strip("\"'")
                     break
+            if key:
+                break
     if not key:
         sys.exit(
             "DART_API_KEY 없음.\n"

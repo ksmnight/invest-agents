@@ -4,7 +4,7 @@
 
 ## 세션 시작 시 준비
 - `pip install requests matplotlib` (없을 때만)
-- DART 키는 환경변수 `DART_API_KEY`로 받는다 (Claude Code 환경 설정에서 지정). 저장소·리포트·로그에 키를 절대 쓰지 않는다
+- DART 키는 `.claude/skills/dart-analyst/.dart_env`에 들어 있고 dart.py가 자동으로 읽는다 (환경변수 `DART_API_KEY`가 있으면 그것이 우선). 리포트·로그에는 키를 출력하지 않는다
 - 차트 한글 폰트가 없으면 `fonts-nanum` 설치를 시도하고, 실패하면 축·범례를 영문으로 표기한다
 
 ## 폴더
